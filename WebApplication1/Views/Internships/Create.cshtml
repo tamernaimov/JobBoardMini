@@ -1,64 +1,116 @@
-﻿@model JobBoardMini.Web.ViewModels.Internships.InternshipCreateViewModel
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@model JobBoardMini.Web.ViewModels.Internships.InternshipCreateViewModel
 
 @{
-    ViewData["Title"] = "Добави стаж";
+    ViewData["Title"] = "Добавяне на стаж";
 }
 
-<h1>Добави нов стаж</h1>
+<div class="container mt-4">
+    <h2>Добавяне на стаж</h2>
 
-<form asp-controller="Internships" asp-action="Create" method="post">
-    <div asp-validation-summary="All" class="text-danger"></div>
-    <div class="mb-3">
-        <label asp-for="Internship.Position" class="form-label">Позиция</label>
-        <input asp-for="Internship.Position" class="form-control" />
-        <span asp-validation-for="Internship.Position" class="text-danger"></span>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-controller="Internships"
+                  asp-action="Create"
+                  method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Position" class="form-label"></label>
+
+                    <input asp-for="Position" class="form-control" />
+
+                    <span asp-validation-for="Position"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CompanyId" class="form-label"></label>
+
+                    <select asp-for="CompanyId"
+                            class="form-select"
+                            asp-items="@(new SelectList(Model.Companies, "Id", "Name"))">
+                        <option value="">Избери компания</option>
+                    </select>
+
+                    <span asp-validation-for="CompanyId"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryId" class="form-label"></label>
+
+                    <select asp-for="CategoryId"
+                            class="form-select"
+                            asp-items="@(new SelectList(Model.Categories, "Id", "Name"))">
+                        <option value="">Избери категория</option>
+                    </select>
+
+                    <span asp-validation-for="CategoryId"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="City" class="form-label"></label>
+
+                    <input asp-for="City" class="form-control" />
+
+                    <span asp-validation-for="City"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DurationWeeks" class="form-label"></label>
+
+                    <input asp-for="DurationWeeks"
+                           type="number"
+                           class="form-control" />
+
+                    <span asp-validation-for="DurationWeeks"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="5">
+                    </textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">
+                        Запази стажа
+                    </button>
+
+                    <a asp-controller="Internships"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        Назад
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
     </div>
-
-    <div class="mb-3">
-        <label asp-for="Internship.CompanyId" class="form-label">Компания</label>
-        <select asp-for="Internship.CompanyId" class="form-select">
-            <option value="">Избери компания</option>
-            @foreach (var company in Model.Companies)
-            {
-                <option value="@company.Id">@company.Name</option>
-            }
-        </select>
-        <span asp-validation-for="Internship.CompanyId" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Internship.CategoryId" class="form-label">Категория</label>
-        <select asp-for="Internship.CategoryId" class="form-select">
-            <option value="">Избери категория</option>
-            @foreach (var category in Model.Categories)
-            {
-                <option value="@category.Id">@category.Name</option>
-            }
-        </select>
-        <span asp-validation-for="Internship.CategoryId" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Internship.City" class="form-label">Град</label>
-        <input asp-for="Internship.City" class="form-control" />
-        <span asp-validation-for="Internship.City" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Internship.DurationWeeks" class="form-label">Продължителност (седмици)</label>
-        <input asp-for="Internship.DurationWeeks" class="form-control" />
-        <span asp-validation-for="Internship.DurationWeeks" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Internship.Description" class="form-label">Описание</label>
-        <textarea asp-for="Internship.Description" class="form-control" rows="4"></textarea>
-        <span asp-validation-for="Internship.Description" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Запази</button>
-    <a asp-action="Index" class="btn btn-secondary">Назад</a>
-</form>
+</div>
 
 @section Scripts {
     @{

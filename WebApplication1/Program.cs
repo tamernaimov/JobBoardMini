@@ -1,6 +1,7 @@
+using JobBoardMini.Data;
 using JobBoardMini.Services.Interfaces;
 using JobBoardMini.Services.Services;
-using JobBoardMini.Data;
+using JobBoardMini.Web.Mappings;
 using Microsoft.EntityFrameworkCore;
 namespace JobBoardMini.Web
 {
@@ -12,6 +13,7 @@ namespace JobBoardMini.Web
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddAutoMapper(typeof(InternshipProfile));
             builder.Services.AddScoped<IInternshipService, InternshipService>();
             builder.Services.AddDbContext<JobBoardDbContext>(options =>
             options.UseSqlServer(

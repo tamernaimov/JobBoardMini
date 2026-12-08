@@ -1,4 +1,5 @@
-﻿using JobBoardMini.Data.Models;
+﻿
+using JobBoardMini.Data.Models;
 using JobBoardMini.Services.DTOs.Internships;
 
 namespace JobBoardMini.Services.Interfaces
@@ -8,6 +9,7 @@ namespace JobBoardMini.Services.Interfaces
         List<InternshipListDto> GetAll();
         List<Company> GetCompanies();
         List<Category> GetCategories();
-        void Add(Internship internship);
+        void Add(InternshipCreateDto dto);
+        bool Exists(string position, int companyId);
     }
 }

@@ -40,10 +40,26 @@ namespace JobBoardMini.Services.Services
             return _db.Categories.ToList();
         }
 
-        public void Add(Internship internship)
+        public void Add(InternshipCreateDto dto)
         {
+            var internship = new Internship
+            {
+                Position = dto.Position,
+                City = dto.City,
+                DurationWeeks = dto.DurationWeeks,
+                Description = dto.Description,
+                CompanyId = dto.CompanyId,
+                CategoryId = dto.CategoryId
+            };
+
             _db.Internships.Add(internship);
             _db.SaveChanges();
+        }
+        public bool Exists(string position, int companyId)
+        {
+            return _db.Internships.Any(i =>
+                i.Position == position &&
+                i.CompanyId == companyId);
         }
     }
 }
